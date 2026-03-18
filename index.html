@@ -1,0 +1,257 @@
+<!DOCTYPE html>
+<html>
+<head>
+<meta charset="UTF-8">
+<title>CLASSIFIED FILE</title>
+
+<style>
+body {
+  margin: 0;
+  background: black;
+  color: #00ff9c;
+  font-family: "Courier New", monospace;
+  overflow: hidden;
+}
+
+/* BOOT SCREEN */
+#boot {
+  position: fixed;
+  width: 100%;
+  height: 100%;
+  background: black;
+  color: #00ff9c;
+  padding: 40px;
+  font-size: 14px;
+}
+
+/* LOGIN */
+.center {
+  text-align: center;
+  margin-top: 120px;
+}
+
+input, button {
+  background: black;
+  border: 1px solid #00ff9c;
+  color: #00ff9c;
+  padding: 10px;
+  margin-top: 10px;
+}
+
+button:hover {
+  background: #00ff9c;
+  color: black;
+  cursor: pointer;
+}
+
+.hidden { display: none; }
+
+.glow { text-shadow: 0 0 12px #00ff9c; }
+
+/* CARD */
+.card {
+  margin: 40px auto;
+  width: 600px;
+  padding: 30px;
+  border: 1px solid #00ff9c;
+  background: rgba(0,0,0,0.9);
+  position: relative;
+  text-align: left;
+}
+
+#text {
+  white-space: pre-line;
+  line-height: 1.7;
+  font-size: 16px;
+}
+
+/* STAMP */
+.stamp {
+  position: absolute;
+  top: 20px;
+  right: 20px;
+  color: red;
+  border: 2px solid red;
+  padding: 5px 12px;
+  transform: rotate(-18deg);
+  font-weight: bold;
+  animation: stampIn 0.4s ease forwards;
+}
+
+@keyframes stampIn {
+  from { transform: scale(3) rotate(-18deg); opacity: 0; }
+  to { transform: scale(1) rotate(-18deg); opacity: 1; }
+}
+
+/* RADAR */
+.radar {
+  position: fixed;
+  width: 180px;
+  height: 180px;
+  border: 1px solid #00ff9c;
+  border-radius: 50%;
+  top: 20px;
+  right: 20px;
+  opacity: 0.6;
+}
+
+.radar::after {
+  content: "";
+  position: absolute;
+  width: 100%;
+  height: 100%;
+  border-radius: 50%;
+  border-top: 2px solid #00ff9c;
+  animation: sweep 2.5s linear infinite;
+}
+
+@keyframes sweep {
+  from { transform: rotate(0deg); }
+  to { transform: rotate(360deg); }
+}
+
+/* JET */
+.jet {
+  position: fixed;
+  top: 55%;
+  left: -150px;
+  width: 80px;
+  opacity: 0.7;
+  animation: fly 7s linear infinite;
+}
+
+.jet svg {
+  width: 100%;
+  fill: #00ff9c;
+}
+
+@keyframes fly {
+  from { left: -150px; }
+  to { left: 110%; }
+}
+</style>
+</head>
+
+<body>
+
+<!-- BOOT SCREEN -->
+<div id="boot"></div>
+
+<!-- LOGIN -->
+<div id="login" class="center hidden">
+  <h2>SECURE TERMINAL</h2>
+  <p>ENTER ACCESS CODE</p>
+  <input type="password" id="code">
+  <br>
+  <button onclick="checkCode()">ENTER</button>
+</div>
+
+<!-- MAIN -->
+<div id="main" class="hidden center">
+  <h1 class="glow">ACCESS GRANTED</h1>
+
+  <div class="radar"></div>
+
+  <div class="jet">
+    <svg viewBox="0 0 64 64">
+      <path d="M2 34 L62 32 L62 30 L2 28 L10 24 L10 20 L2 22 L2 18 L14 16 L20 8 L24 8 L22 16 L42 14 L42 10 L48 10 L48 14 L60 14 L60 18 L48 18 L48 22 L42 22 L42 18 L22 20 L24 28 L20 28 L14 22 L2 24 Z"/>
+    </svg>
+  </div>
+
+  <audio id="jetSound" src="https://www.soundjay.com/transportation/sounds/airplane-flyby-01.mp3"></audio>
+
+  <div class="card">
+    <div id="stamp" class="stamp hidden">CLASSIFIED</div>
+    <div id="text"></div>
+  </div>
+</div>
+
+<script>
+// BOOT TEXT
+const bootLines = [
+  "INITIALIZING SYSTEM...",
+  "LOADING MODULES...",
+  "AUTHENTICATING...",
+  "ESTABLISHING SECURE CONNECTION...",
+  "ACCESSING DATABASE...",
+  "WELCOME."
+];
+
+let bootIndex = 0;
+
+function runBoot() {
+  if (bootIndex < bootLines.length) {
+    document.getElementById("boot").innerHTML += bootLines[bootIndex] + "<br>";
+    bootIndex++;
+    setTimeout(runBoot, 700);
+  } else {
+    setTimeout(() => {
+      document.getElementById("boot").style.display = "none";
+      document.getElementById("login").classList.remove("hidden");
+    }, 800);
+  }
+}
+
+runBoot();
+
+// MESSAGE
+const message = `
+OPERATION: 18  
+SUBJECT: my favourite person  
+STATUS: CLASSIFIED  
+
+MISSION NOTE:  
+I can't believe it's been a year  
+since I planned your "surprise" birthday party.  
+
+You're the best part of my life,  
+and I'm so grateful for you every day.  
+
+I wanted to do something  
+that shows how much I believe in you.  
+
+Open the box.  
+I hope you like it :)  
+
+TARGET:  
+Lockheed Martin (obviously)  
+
+ASSIGNED:  
+• Something to show you where you're headed  
+
+FROM:  
+g <3  
+
+The world’s better with you in it, best friend.  
+I love you.  
+
+Happy Birthday.
+`;
+
+let i = 0;
+
+function checkCode() {
+  const code = document.getElementById("code").value;
+
+  if (code === "ahdil28") {
+    document.getElementById("login").classList.add("hidden");
+    document.getElementById("main").classList.remove("hidden");
+    document.getElementById("stamp").classList.remove("hidden");
+    document.getElementById("jetSound").play();
+    typeText();
+  } else {
+    alert("ACCESS DENIED");
+  }
+}
+
+function typeText() {
+  if (i < message.length) {
+    document.getElementById("text").innerHTML += message.charAt(i);
+    i++;
+    setTimeout(typeText, 22);
+  }
+}
+</script>
+
+</body>
+</html>
