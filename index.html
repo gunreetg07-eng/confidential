@@ -10,7 +10,7 @@ body {
   background: black;
   color: #00ff9c;
   font-family: "Courier New", monospace;
-  overflow: hidden;
+  overflow-y: auto;
 }
 
 /* BOOT SCREEN */
@@ -233,7 +233,7 @@ let i = 0;
 function checkCode() {
   const code = document.getElementById("code").value;
 
-  if (code === "ahdil28") {
+  if (code === "tits") {
     document.getElementById("login").classList.add("hidden");
     document.getElementById("main").classList.remove("hidden");
     document.getElementById("stamp").classList.remove("hidden");
